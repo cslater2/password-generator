@@ -1,5 +1,5 @@
 # password generator - cs 3080 final project
-
+# chiara slater 
 import tkinter as tk            # for GUI
 from tkinter import messagebox  # for pop up windows
 import string 
