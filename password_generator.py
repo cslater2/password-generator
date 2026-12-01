@@ -1,5 +1,5 @@
 # password generator - cs 3080 final project
-# chiara slater 
+# chiara slater
 import tkinter as tk            # for GUI
 from tkinter import messagebox  # for pop up windows
 import string 
@@ -167,7 +167,12 @@ class PasswordApp:
         try:
             # get length from user and convert to int
             length = int(self.length_entry.get())
+        except ValueError:
+            # if user typed something that isnt a whole number
+            messagebox.showerror("invalid input", "please enter a whole number")
+            return
 
+        try:
             # create generator object with user's settings
             generator = StrongPasswordGenerator(
                 length,
@@ -176,25 +181,25 @@ class PasswordApp:
                 self.symbols_var.get()
             )
             password = generator.generate()
+        except ValueError as error:
+            # if length is out of range show the message from check_length
+            messagebox.showerror("invalid length", str(error))
+            return
 
-            # clear old password and display new one
-            self.password_entry.delete(0, tk.END)
-            self.password_entry.insert(0, password)
+        # clear old password and display new one
+        self.password_entry.delete(0, tk.END)
+        self.password_entry.insert(0, password)
 
-            # pick color based on strength
-            if generator.strength == "strong":
-                color = "green"
-            elif generator.strength == "medium":
-                color = "orange"
-            else:
-                color = "red"
+        # pick color based on strength
+        if generator.strength == "strong":
+            color = "green"
+        elif generator.strength == "medium":
+            color = "orange"
+        else:
+            color = "red"
 
-            # update strength label with rating and color
-            self.strength_label.config(text="strength: " + generator.strength, fg=color)
-
-        except ValueError:
-            # if non number or outside range shows pop-up
-            messagebox.showerror("invalid input", "please enter a whole number from 8 to 64")
+        # update strength label with rating and color
+        self.strength_label.config(text="strength: " + generator.strength, fg=color)
 
     def copy_password(self):
         # called when copy to clipboard button clicked
